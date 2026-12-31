@@ -72,7 +72,7 @@ def login_required(f):
 def home():
     return render_template("index.html", title="DOMOV", year=datetime.now().year)
 
-@app.route("/diastema-cohaerens/Prihlásenie")
+@app.route("/Prihlásenie")
 def login():
     user = session.get("user")
     return render_template(
@@ -82,12 +82,12 @@ def login():
         user=user,
     )
 
-@app.route("/diastema-cohaerens/login/google")
+@app.route("/login/google")
 def google_login():
     redirect_uri = url_for("google_auth", _external=True)
     return oauth.google.authorize_redirect(redirect_uri)
 
-@app.route("/diastema-cohaerens/auth")
+@app.route("/auth")
 def google_auth():
     token = oauth.google.authorize_access_token()
     info = token["userinfo"]
@@ -100,7 +100,7 @@ def google_auth():
     }
     return redirect(url_for("login"))
 
-@app.route("/diastema-cohaerens/logout")
+@app.route("/logout")
 def logout():
     session.pop("user", None)
     return redirect(url_for("login"))
