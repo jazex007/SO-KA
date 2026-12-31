@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/content/bootstrap.css" />
+    <link rel="stylesheet" href="/static/content/site.css" />
+</head>
+<body>
+    <!-- TOP NAVBAR -->
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid navbar-inner">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="/" class="navbar-brand">
+                    SLOVENSKÉ AMATÉRSKE ELEKTROMAGNETICKÉ OBSERVATÓRIUM
+                </a>
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="{{ url_for('home') }}">SAEMO</a></li>
+                    <li><a href="{{ url_for('NÚMT') }}">NÚMT</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- MAIN LAYOUT -->
+    <div class="container-fluid main-container">
+        <div class="row">
+            <!-- SIDEBAR -->
+            <div class="col-sm-3 col-md-2 sidebar">
+                <ul class="nav nav-pills nav-stacked">
+                    <!-- Existing NÚMT links -->
+                    <li><a href="{{ url_for('NÚMT_schedule_create') }}">Vytvoriť pozorovanie.</a></li>
+                    <li><a href="{{ url_for('NÚMT_schedule_view_gui') }}">Zobraziť rozvrh.</a></li>
+                    <li><a href="{{ url_for('correlator') }}">Spracovať merania.</a></li>
+                    <li><a href="{{ url_for('SAEMO_viewmyobs') }}">Moje pozorovania.</a></li>
+                    <li><a href="{{ url_for('NÚMT_schedule_view_gui') }}">Navrhnúť zverejnenie.</a></li>
+                    <hr>
+                    <li><a href="{{ url_for('home') }}"><strong>Články</strong></a></li>
+                    <li><a href="{{ url_for('home') }}">+ Vytvoriť článok</a></li>
+                    <li><a href="{{ url_for('home') }}">Účet</a></li>
+                    <li><a href="{{ url_for('login') }}">Prihlásenie</a></li>
+                    <li><a href="{{ url_for('home') }}">Odhlásenie</a></li>
+                </ul>
+            </div>
+            <!-- PAGE CONTENT -->
+            <div class="col-sm-9 col-md-10 content-area">
+                {% block content %}{% endblock %}
+                <hr />
+                <footer>
+                    <p>&copy; {{ year }} - Slovenské Amatérske ElektroMagnetické Observatórium</p>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <!-- SCRIPTS -->
+    <script src="/static/scripts/jquery-1.10.2.js"></script>
+    <script src="/static/scripts/bootstrap.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
