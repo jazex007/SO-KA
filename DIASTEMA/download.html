@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask File Download</title>
+</head>
+<body>
+    <h1>Download File</h1>
+
+<form action="/download" method="POST">
+    <button type="submit">Download</button>
+</form>
+</body>
+</html>
+{% endblock %}
